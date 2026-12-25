@@ -1,0 +1,10 @@
+{
+ "val_metrics": {
+  "pr_auc": 0.0009459378704321093,
+  "recall_at_1pct": 0.024390243902439025,
+  "pr_auc_seen": 0.0009417440650313875,
+  "pr_auc_unseen": 0.001452081316553727
+ },
+ "train_seconds": 4.246833999990486,
+ "best_iteration": 1
+}

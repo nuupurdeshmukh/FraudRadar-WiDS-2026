@@ -27,7 +27,16 @@ D1 has only 17 validation frauds, so one or two events can move PR-AUC a lot. Sm
 
 ## 2. Baselines
 
-The full table is in [LEADERBOARD.md](LEADERBOARD.md). Runs that have not finished are marked pending there.
+Validation PR-AUC. Recall@1%, seen and unseen scores and runtimes are in [LEADERBOARD.md](LEADERBOARD.md).
+
+| Data | Config A | Config B | Config C |
+| --- | --- | --- | --- |
+| D1 | 0.0427 ± 0.0276 | 0.1539 ± 0.0250 | 0.0300 ± 0.0055 |
+| D2 | 0.0016 ± 0.0006 | 0.0160 ± 0.0021 | 0.0013 ± 0.0000 |
+| D3 | 0.0153 ± 0.0001 | 0.0981 ± 0.0002 | 0.0201 ± 0.0013 |
+| D4 | 0.0394 ± 0.0003 | 0.8666 ± 0.0012 | 0.1340 ± 0.0059 |
+
+Config B has the best mean on all four datasets, but the wins are not equally solid.
 
 On D4, Config B clearly beats Config A: 0.8666 ± 0.0012 against 0.0394 ± 0.0003. Almost all of the gain comes from the features. With Config A's settings the same features already reach 0.8589, and the 50 Optuna trials add less than 0.01.
 
@@ -35,7 +44,7 @@ On D1, Config B gets 0.1539 ± 0.0250 and Config A gets 0.0427 ± 0.0276, but I 
 
 On D3, Config B gets 0.0981 ± 0.0002 and Config A gets 0.0153 ± 0.0001. The features alone give 0.0797, so this win is mostly from the features.
 
-All of D2 is pending.
+D2 looks like D1. Config B gets 0.0160 ± 0.0021 and Config A gets 0.0016 ± 0.0006, but with Config A's settings the rolling features get only 0.0015. The gain comes from the tuning, with 82 frauds in validation. One of the two best models stopped after 2 trees, so I would not trust it much either. The fraud rate there is 0.0008, so Config A is close to random.
 
 ## 3. Which rolling features helped Config B
 
@@ -45,7 +54,7 @@ On D1, rolling features make up 58% of the split gain, led by `src_out_7d` (10%)
 
 On D3 (MOOC), rolling features make up 74% of the split gain. The top three are `src_out_7d` (26%), `src_log_recency` (24%) and `src_burstiness` (9%). All three describe the student and not the course: how active they were this week, how long they were away and how uneven their activity is. That makes sense for spotting dropouts, and the 4 raw features say little about it.
 
-D2: pending.
+On D2 they make up 58%, led by `src_out_7d` (14%) and `src_burstiness` (13%). As on D1, they did not help before tuning.
 
 ## 4. Where GraphSAGE falls short
 
@@ -59,7 +68,7 @@ On D3, GraphSAGE gets 0.0201 ± 0.0013, a little above raw features (0.0153) and
 
 On D1 it gets 0.0300 ± 0.0055, which is within the seed spread of Config A, so I count that as a tie. On unseen nodes it gets 0.0586 and Config B gets 0.2406.
 
-D2: pending.
+On D2 it gets 0.0013, which is a tie with Config A and close to the fraud rate.
 
 ## 5. Limits
 
