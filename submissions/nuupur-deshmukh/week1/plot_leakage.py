@@ -34,7 +34,7 @@ def main():
     ax.set_xticks(range(len(BARS)), BARS.values())
     ax.set_ylim(0, scores.max() + 0.17)
     ax.set_ylabel("Validation PR-AUC")
-    ax.set_title("D1 (Wikipedia): inflation from each planted leak", loc="left")
+    ax.set_title("D1 (Wikipedia): effect of each planted leak", loc="left")
     ax.spines[["top", "right"]].set_visible(False)
     ax.legend(frameon=False, loc="upper left")
     fig.tight_layout()
