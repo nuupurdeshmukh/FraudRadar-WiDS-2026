@@ -33,7 +33,9 @@ On D4, Config B clearly beats Config A: 0.8666 ± 0.0012 against 0.0394 ± 0.000
 
 On D1, Config B gets 0.1539 ± 0.0250 and Config A gets 0.0427 ± 0.0276, but I don't fully trust this win. With Config A's settings the rolling features get only 0.0265, which is below Config A. The whole gain appears after picking the best of 50 trials on 17 frauds, so part of it is probably luck. Config B also finds almost nothing on seen nodes (0.0005). Its score comes from the 11 frauds that involve new nodes.
 
-D1 Config C, D3 Config B and all of D2 are pending.
+On D3, Config B gets 0.0981 ± 0.0002 and Config A gets 0.0153 ± 0.0001. The features alone give 0.0797, so this win is mostly from the features.
+
+All of D2 is pending.
 
 ## 3. Which rolling features helped Config B
 
@@ -41,7 +43,9 @@ On D4, rolling features make up 35% of Config B's split gain. The strongest is `
 
 On D1, rolling features make up 58% of the split gain, led by `src_out_7d` (10%) and `dst_in_7d` (7%). Since they did not help before tuning, I would not read much into that order.
 
-D3 (MOOC): pending.
+On D3 (MOOC), rolling features make up 74% of the split gain. The top three are `src_out_7d` (26%), `src_log_recency` (24%) and `src_burstiness` (9%). All three describe the student and not the course: how active they were this week, how long they were away and how uneven their activity is. That makes sense for spotting dropouts, and the 4 raw features say little about it.
+
+D2: pending.
 
 ## 4. Where GraphSAGE falls short
 
@@ -51,9 +55,11 @@ On D4, GraphSAGE gets 0.1340 ± 0.0059. That is better than raw features (0.0394
 - The graph is frozen at the end of train. It cannot see a burst that happens in validation.
 - A node that was not in train has no neighbors and no features, so the model only has the edge itself to go on. D4 has almost no such events, so it does not explain the D4 result.
 
-On D3, GraphSAGE gets 0.0201 ± 0.0013, a little above raw features (0.0153). The fraud rate there is 0.0083, so both are weak.
+On D3, GraphSAGE gets 0.0201 ± 0.0013, a little above raw features (0.0153) and far below Config B (0.0981). The fraud rate there is 0.0083, so A and C are both weak. On unseen nodes GraphSAGE gets 0.0306 and Config B gets 0.2171.
 
-D1 and D2: pending.
+On D1 it gets 0.0300 ± 0.0055, which is within the seed spread of Config A, so I count that as a tie. On unseen nodes it gets 0.0586 and Config B gets 0.2406.
+
+D2: pending.
 
 ## 5. Limits
 
