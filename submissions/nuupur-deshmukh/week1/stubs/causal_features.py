@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 from collections import defaultdict, deque
 
 import numpy as np
@@ -29,23 +30,24 @@ class RollingCounts:
     """How many events each node had in the last 1h, 24h and 7d."""
 
     def __init__(self):
-        self.windows = [(length, defaultdict(deque)) for length in WINDOWS_SEC.values()]
+        # one queue of timestamps per window
+        self.queues = defaultdict(lambda: (deque(), deque(), deque()))
 
     def read(self, node, now):
-        counts = []
-        for length, times_by_node in self.windows:
-            times = times_by_node.get(node)
-            if times is None:
-                counts.append(0)
-                continue
-            while times and times[0] < now - length:
-                times.popleft()
-            counts.append(len(times))
-        return counts
+        if node not in self.queues:
+            return 0, 0, 0
+        hour, day, week = self.queues[node]
+        while hour and hour[0] < now - WINDOWS_SEC["1h"]:
+            hour.popleft()
+        while day and day[0] < now - WINDOWS_SEC["24h"]:
+            day.popleft()
+        while week and week[0] < now - WINDOWS_SEC["7d"]:
+            week.popleft()
+        return len(hour), len(day), len(week)
 
     def add(self, node, now):
-        for _, times_by_node in self.windows:
-            times_by_node[node].append(now)
+        for queue in self.queues[node]:
+            queue.append(now)
 
 
 class UniquePartners:
@@ -86,7 +88,7 @@ class Intervals:
         last = self.last_seen.get(node)
         if last is None:
             return -1.0, 1.0
-        return np.log1p(now - last), 0.0
+        return math.log1p(now - last), 0.0
 
     def burstiness(self, node):
         count = len(self.gaps.get(node, ()))
@@ -122,7 +124,7 @@ def extract_causal_rolling_features(
     # plain Python ints are much faster than numpy scalars in a loop
     src, dst, t = np.asarray(src).tolist(), np.asarray(dst).tolist(), np.asarray(t).tolist()
     n = len(t)
-    features = np.zeros((n, len(FEATURE_NAMES)), dtype=np.float32)
+    rows = []
 
     sent, received = RollingCounts(), RollingCounts()
     sent_to, received_from = UniquePartners(), UniquePartners()
@@ -140,13 +142,13 @@ def extract_causal_rolling_features(
         for k in range(start, end):
             u, v = src[k], dst[k]
             src_out, dst_in = sent.read(u, now), received.read(v, now)
-            features[k] = (
+            rows.append((
                 *intervals.recency(u, now), *intervals.recency(v, now),
                 *src_out, *dst_in, *received.read(u, now), *sent.read(v, now),
                 src_out[0] / (src_out[1] / 24 + 1), dst_in[0] / (dst_in[1] / 24 + 1),
                 intervals.burstiness(u), intervals.burstiness(v),
                 pair_counts.get((u, v), 0), sent_to.read(u, now), received_from.read(v, now),
-            )
+            ))
 
         # then add the whole group to the history
         for k in range(start, end):
@@ -160,6 +162,7 @@ def extract_causal_rolling_features(
             pair_counts[(u, v)] += 1
         start = end
 
+    features = np.array(rows, dtype=np.float32).reshape(n, len(FEATURE_NAMES))
     count_columns = [i for i, name in enumerate(FEATURE_NAMES)
                      if name.endswith(("1h", "24h", "7d", "pair_count"))]
     features[:, count_columns] = np.log1p(features[:, count_columns])
