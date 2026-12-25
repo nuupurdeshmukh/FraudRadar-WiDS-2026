@@ -1,0 +1,115 @@
+{
+ "val_base_rate": 0.0007196985733034164,
+ "val_frauds": 17,
+ "runs": {
+  "clean": {
+   "42": {
+    "pr_auc": 0.020590125958370748,
+    "recall_at_1pct": 0.17647058823529413,
+    "pr_auc_seen": 0.0007529485641784511,
+    "pr_auc_unseen": 0.0747522147020972
+   },
+   "123": {
+    "pr_auc": 0.032404596964197126,
+    "recall_at_1pct": 0.11764705882352941,
+    "pr_auc_seen": 0.0006081372626797049,
+    "pr_auc_unseen": 0.053070175142856196
+   }
+  },
+  "trap2_pre_update": {
+   "42": {
+    "pr_auc": 1.0,
+    "recall_at_1pct": 1.0,
+    "pr_auc_seen": 1.0,
+    "pr_auc_unseen": 1.0
+   },
+   "123": {
+    "pr_auc": 1.0,
+    "recall_at_1pct": 1.0,
+    "pr_auc_seen": 1.0,
+    "pr_auc_unseen": 1.0
+   }
+  },
+  "trap3_full_timeline": {
+   "42": {
+    "pr_auc": 0.8222840443304085,
+    "recall_at_1pct": 1.0,
+    "pr_auc_seen": 0.6178542961900206,
+    "pr_auc_unseen": 0.9805194805194806
+   },
+   "123": {
+    "pr_auc": 0.5990987279526532,
+    "recall_at_1pct": 0.8823529411764706,
+    "pr_auc_seen": 0.5028869838496354,
+    "pr_auc_unseen": 0.7155471483500859
+   }
+  },
+  "control_correct_counters": {
+   "42": {
+    "pr_auc": 0.07016454748752171,
+    "recall_at_1pct": 0.23529411764705882,
+    "pr_auc_seen": 0.001208423046654765,
+    "pr_auc_unseen": 0.1114979225058788
+   },
+   "123": {
+    "pr_auc": 0.06418716773370418,
+    "recall_at_1pct": 0.11764705882352941,
+    "pr_auc_seen": 0.0016627648507754021,
+    "pr_auc_unseen": 0.10102458026694978
+   }
+  },
+  "trap3_degree_and_pagerank_only": {
+   "42": {
+    "pr_auc": 0.10327411089675477,
+    "recall_at_1pct": 0.11764705882352941,
+    "pr_auc_seen": 0.0022602858675043135,
+    "pr_auc_unseen": 0.19062076972744826
+   },
+   "123": {
+    "pr_auc": 0.03131075720163843,
+    "recall_at_1pct": 0.23529411764705882,
+    "pr_auc_seen": 0.0006445836242270893,
+    "pr_auc_unseen": 0.05009358431518724
+   }
+  },
+  "trap3_fraud_rates_only": {
+   "42": {
+    "pr_auc": 0.6265515891158372,
+    "recall_at_1pct": 0.7058823529411765,
+    "pr_auc_seen": 0.16693968184631064,
+    "pr_auc_unseen": 0.8751884303749764
+   },
+   "123": {
+    "pr_auc": 0.6030656350941747,
+    "recall_at_1pct": 0.8823529411764706,
+    "pr_auc_seen": 0.5028869838496354,
+    "pr_auc_unseen": 0.7258220502901355
+   }
+  },
+  "trap1_random_split": {
+   "42": {
+    "pr_auc": 0.0063852016827089155,
+    "recall_at_1pct": 0.03225806451612903,
+    "pr_auc_seen": 0.0025427652785490903,
+    "pr_auc_unseen": 0.029820555578814485,
+    "val_base_rate": 0.001312391516023877,
+    "val_frauds": 31
+   },
+   "123": {
+    "pr_auc": 0.013048385255640045,
+    "recall_at_1pct": 0.15625,
+    "pr_auc_seen": 0.009460962108411533,
+    "pr_auc_unseen": 0.046321513059380016,
+    "val_base_rate": 0.0013547267262181957,
+    "val_frauds": 32
+   }
+  }
+ },
+ "guard": {
+  "clean_passes_all_4": true,
+  "shuffled_label_pr_auc": 0.0019858884263290275,
+  "trap1_caught": true,
+  "trap2_caught": true,
+  "trap3_caught": true
+ }
+}
